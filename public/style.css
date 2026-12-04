@@ -5,3 +5,6 @@
 
 /* Analytics increment: keep nested metrics and long currency labels responsive. */
 .history-grid{margin:16px 0}.history-grid .metric{box-shadow:none;background:#f8faff}.chart-col b{font-size:clamp(9px,1vw,12px);overflow-wrap:anywhere;max-width:100%;text-align:center}.chart-col{min-width:0}.history-grid .metric strong{overflow-wrap:anywhere}
+
+/* Evidence and reconciliation sections */
+.insight-section{margin-top:18px}.insight h3{margin-top:10px}.insight summary{cursor:pointer;color:#2459ba}.evidence{overflow-wrap:anywhere}.metric strong{overflow-wrap:anywhere}

@@ -2,7 +2,7 @@
 
 **Customer Experience & Intelligence Platform**
 
-> Portfolio project · Customer analytics and recurring revenue · Version 0.6
+> Portfolio project · Customer analytics, recurring revenue and evidence-based priorities · Version 0.7
 
 CustomerIQ brings customer accounts, feedback, survey responses and recurring-revenue metrics into a shared interface. The application offers a self-contained local demonstration and an authenticated cloud workspace.
 
@@ -23,8 +23,8 @@ For cloud testing, open `public/cloud.html` directly if the browser permits loca
 | Customers | Create, edit, archive, restore, search, filter and export accounts |
 | Feedback | Record and edit feedback, categorise, track status, search and export |
 | Surveys | Create NPS or CSAT surveys, manually record scores, close or reopen |
-| Insights | Rule-based grouping of unresolved topics and suggested follow-up actions |
-| Revenue | Current MRR, ARR, account revenue distribution and recorded history: NRR, GRR, churn and MRR movements |
+| Insights | Transparent priority scoring, supporting feedback and account follow-up |
+| Revenue | Current MRR, ARR, account revenue distribution and recorded history: NRR, GRR, churn, MRR movements and account-level reconciliation |
 | Settings | Local sample reset or authenticated workspace selection |
 
 ## Technology and architecture
@@ -43,8 +43,9 @@ HTML, CSS and JavaScript provide the interface. Local mode uses browser storage.
 - [Cloud integration and verification](docs/cloud-integration.md)
 - [Demonstration dataset](docs/demo-data.md)
 - [Analytics and revenue definitions](docs/analytics.md)
+- [Insight rules and reconciliation](docs/insights.md)
 - [Mobile layout preview](screenshots/mobile.png)
 
 ## Status and limitations
 
-Local and cloud application flows have been implemented. Live sign-in and customer creation were confirmed during project setup; selected customer-table row-level security tests were reported as passed. The analytics increment was tested against mocked API responses in Chromium. Live analytics, full API-level authorisation checks and hosted deployment still require verification. Historical revenue covers recorded subscription events only; changes in the customer register do not automatically generate those events. Local mode has no subscription history. Membership is provisioned by the administrator; self-service registration is not implemented. Insights use transparent category rules. This is a demonstration, not a production-ready service. Do not use real customer data.
+Local and cloud application flows have been implemented. Live sign-in and customer creation were confirmed during project setup; selected customer-table row-level security tests were reported as passed. The analytics increment was tested against mocked API responses in Chromium. Live analytics and revenue views were observed in the cloud workspace during project testing. Full API-level authorisation checks and hosted deployment still require verification. Historical revenue covers recorded subscription events only; changes in the customer register do not automatically generate those events. Local mode has no subscription history. Membership is provisioned by the administrator; self-service registration is not implemented. Insights use transparent scoring rules. Reconciliation identifies missing or mismatched subscription history without rewriting it. This is a demonstration, not a production-ready service. Do not use real customer data.
