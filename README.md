@@ -2,21 +2,21 @@
 
 **Customer Experience & Intelligence Platform**
 
-> Portfolio project · Local demonstration · Version 0.2
+> Portfolio project · Cloud integration increment · Version 0.3B
 
-CustomerIQ brings customer accounts, feedback, survey responses and recurring-revenue metrics into a shared interface. The current increment demonstrates core customer experience workflows with fictional records and a browser-local data store.
+CustomerIQ brings customer accounts, feedback, survey responses and recurring-revenue metrics into a shared interface. The application offers a self-contained local demonstration and an authenticated cloud workspace.
 
 ![CustomerIQ overview](screenshots/dashboard.png)
 
 ## Run the demonstration
 
-Download or clone the repository. Open `public/index.html` in a modern browser. No package installation, account, API key or external service is required. Keep all three files in `public/` together. Browser handling of storage on file URLs varies; if needed, serve the public directory locally, for example with `python -m http.server 8000 --directory public` from the repository root and open `http://localhost:8000`.
+Download or clone the repository. Open `public/index.html` for the local demo. The local demo uses fictional records and browser storage, without an account or external service. Settings → Reset demo data resets only the local data.
 
-Use fictional information only. Settings → Reset demo data restores the initial sample records.
+For cloud testing, serve the public directory from the repository root with `python -m http.server 8000 --directory public` (Python 3 required) and open `http://localhost:8000`. Select **Cloud workspace** and sign in with a test account assigned to a workspace by the database administrator. The cloud workspace starts empty unless records have already been added. Do not enter real customer information.
 
 ## Current capabilities
 
-| Module | Local demonstration |
+| Module | Local and cloud interface |
 | --- | --- |
 | Overview | Date-filtered feedback counts, NPS and CSAT; current MRR |
 | Customers | Create, edit, archive, restore, search, filter and export accounts |
@@ -24,11 +24,11 @@ Use fictional information only. Settings → Reset demo data restores the initia
 | Surveys | Create NPS or CSAT surveys, manually record scores, close or reopen |
 | Insights | Rule-based grouping of unresolved topics and suggested follow-up actions |
 | Revenue | Current MRR, ARR run rate and account revenue distribution |
-| Settings | Local sample workspace and reset controls |
+| Settings | Local sample reset or authenticated workspace selection |
 
 ## Technology and architecture
 
-The current increment uses HTML, CSS and JavaScript with browser-local storage and no network dependencies. The proposed hosted architecture (React, TypeScript, PostgreSQL, Supabase and Cloudflare) remains a subsequent development phase, not an implemented integration.
+HTML, CSS and JavaScript provide the interface. Local mode uses browser storage. Cloud mode uses Supabase Auth and the PostgreSQL Data API with a publishable key and a signed-in user's access token. Row Level Security policies and explicit database grants provide the intended access-control boundary. Admin and analyst roles are designed to write records; viewers have read-only access. Workspace membership is provisioned by the administrator. Sessions are held in memory; refreshing the entire page requires signing in again.
 
 ## Documentation
 
@@ -37,9 +37,11 @@ The current increment uses HTML, CSS and JavaScript with browser-local storage a
 - [Proposed architecture and data model](docs/architecture.md)
 - [Delivery roadmap and prioritised backlog](docs/roadmap.md)
 - [Test and release plan](docs/test-plan.md)
-- [Version 0.2 implementation and verification notes](docs/local-demo.md)
+- [Local demonstration](docs/local-demo.md)
+- [Database foundation](docs/database-foundation.md)
+- [Cloud integration and verification](docs/cloud-integration.md)
 - [Mobile layout preview](screenshots/mobile.png)
 
 ## Status and limitations
 
-This version is a local functional prototype, not a production SaaS service. Authentication, role enforcement, workspace isolation, hosted database, historical subscription events, churn and external survey collection remain pending. The insights module uses transparent category rules, not a language model. No real customer information should be entered. A hosted deployment has not yet been verified.
+Cloud integration has been implemented and exercised against mocked API responses in Chromium. Live authentication, persistence, role enforcement and tenant isolation require verification against the configured database. The database administrator creates accounts and memberships; self-service registration is not implemented. Historical revenue, churn, external survey collection and production hosting remain pending. The insights module uses transparent category rules. This is a demonstration, not a production-ready service. Do not use real customer data.
