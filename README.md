@@ -2,43 +2,44 @@
 
 **Customer Experience & Intelligence Platform**
 
-> Portfolio project · Product discovery and technical planning · Version 0.1
+> Portfolio project · Local demonstration · Version 0.2
 
-CustomerIQ is a planned business-to-business customer experience platform that brings customer accounts, feedback, surveys and recurring-revenue metrics into a shared workspace. The goal is to turn customer signals into actionable improvements and connect customer experience with business performance.
+CustomerIQ brings customer accounts, feedback, survey responses and recurring-revenue metrics into a shared interface. The current increment demonstrates core customer experience workflows with fictional records and a browser-local data store.
 
-## Product objectives
+![CustomerIQ overview](screenshots/dashboard.png)
 
-- Provide a single view of customer feedback and account history.
-- Measure customer satisfaction and retention using transparent metrics.
-- Help teams prioritise recurring issues and track improvement actions.
-- Demonstrate a secure, tenant-aware SaaS architecture.
+## Run the demonstration
 
-## Planned modules
+Download or clone the repository. Open `public/index.html` in a modern browser. No package installation, account, API key or external service is required. Keep all three files in `public/` together. Browser handling of storage on file URLs varies; if needed, serve the public directory locally, for example with `python -m http.server 8000 --directory public` from the repository root and open `http://localhost:8000`.
 
-| Module | Purpose | Status |
-| --- | --- | --- |
-| Overview | Customer experience and business metrics | Planned |
-| Customers | Account records and customer history | Planned |
-| Feedback | Capture, categorise and prioritise feedback | Planned |
-| Surveys | Collect NPS and CSAT responses | Planned |
-| Insights | Identify recurring themes and suggested actions | Planned |
-| Revenue | Track MRR, ARR and customer retention | Planned |
-| Settings | Workspace membership and access control | Planned |
+Use fictional information only. Settings → Reset demo data restores the initial sample records.
 
-## Proposed technology stack
+## Current capabilities
 
-React · TypeScript · Tailwind CSS · Supabase · PostgreSQL · Cloudflare
+| Module | Local demonstration |
+| --- | --- |
+| Overview | Date-filtered feedback counts, NPS and CSAT; current MRR |
+| Customers | Create, edit, archive, restore, search, filter and export accounts |
+| Feedback | Record and edit feedback, categorise, track status, search and export |
+| Surveys | Create NPS or CSAT surveys, manually record scores, close or reopen |
+| Insights | Rule-based grouping of unresolved topics and suggested follow-up actions |
+| Revenue | Current MRR, ARR run rate and account revenue distribution |
+| Settings | Local sample workspace and reset controls |
 
-Technology choices are provisional until validated in the implementation phase.
+## Technology and architecture
 
-## Project documentation
+The current increment uses HTML, CSS and JavaScript with browser-local storage and no network dependencies. The proposed hosted architecture (React, TypeScript, PostgreSQL, Supabase and Cloudflare) remains a subsequent development phase, not an implemented integration.
+
+## Documentation
 
 - [Product vision and discovery](docs/product-vision.md)
 - [Requirements and acceptance criteria](docs/requirements.md)
-- [Architecture and data model](docs/architecture.md)
+- [Proposed architecture and data model](docs/architecture.md)
 - [Delivery roadmap and prioritised backlog](docs/roadmap.md)
 - [Test and release plan](docs/test-plan.md)
+- [Version 0.2 implementation and verification notes](docs/local-demo.md)
+- [Mobile layout preview](screenshots/mobile.png)
 
-## Current status
+## Status and limitations
 
-This repository currently contains planning documentation only. No application, live service, external integration or security control has been implemented or verified yet. Future demonstrations will use synthetic customer and business data, not real customer records.
+This version is a local functional prototype, not a production SaaS service. Authentication, role enforcement, workspace isolation, hosted database, historical subscription events, churn and external survey collection remain pending. The insights module uses transparent category rules, not a language model. No real customer information should be entered. A hosted deployment has not yet been verified.
