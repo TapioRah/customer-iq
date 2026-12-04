@@ -2,7 +2,7 @@
 
 **Customer Experience & Intelligence Platform**
 
-> Portfolio project · Cloud integration increment · Version 0.3B
+> Portfolio project · Customer analytics and recurring revenue · Version 0.6
 
 CustomerIQ brings customer accounts, feedback, survey responses and recurring-revenue metrics into a shared interface. The application offers a self-contained local demonstration and an authenticated cloud workspace.
 
@@ -12,18 +12,19 @@ CustomerIQ brings customer accounts, feedback, survey responses and recurring-re
 
 Download or clone the repository. Open `public/index.html` for the local demo. The local demo uses fictional records and browser storage, without an account or external service. Settings → Reset demo data resets only the local data.
 
-For cloud testing, serve the public directory from the repository root with `python -m http.server 8000 --directory public` (Python 3 required) and open `http://localhost:8000`. Select **Cloud workspace** and sign in with a test account assigned to a workspace by the database administrator. The cloud workspace starts empty unless records have already been added. Do not enter real customer information.
+For cloud testing, open `public/cloud.html` directly if the browser permits local file access to the API. Alternatively, serve the public directory from the repository root with `python -m http.server 8000 --directory public` (Python 3 required) and open `http://localhost:8000`. Select **Cloud workspace** and sign in with a test account assigned to a workspace by the database administrator. The cloud workspace starts empty unless records have already been added. Do not enter real customer information.
 
 ## Current capabilities
 
 | Module | Local and cloud interface |
 | --- | --- |
 | Overview | Date-filtered feedback counts, NPS and CSAT; current MRR |
+| Analytics | NPS and CSAT distributions, prior-period comparison, feedback activity and unresolved topics |
 | Customers | Create, edit, archive, restore, search, filter and export accounts |
 | Feedback | Record and edit feedback, categorise, track status, search and export |
 | Surveys | Create NPS or CSAT surveys, manually record scores, close or reopen |
 | Insights | Rule-based grouping of unresolved topics and suggested follow-up actions |
-| Revenue | Current MRR, ARR run rate and account revenue distribution |
+| Revenue | Current MRR, ARR, account revenue distribution and recorded history: NRR, GRR, churn and MRR movements |
 | Settings | Local sample reset or authenticated workspace selection |
 
 ## Technology and architecture
@@ -40,8 +41,10 @@ HTML, CSS and JavaScript provide the interface. Local mode uses browser storage.
 - [Local demonstration](docs/local-demo.md)
 - [Database foundation](docs/database-foundation.md)
 - [Cloud integration and verification](docs/cloud-integration.md)
+- [Demonstration dataset](docs/demo-data.md)
+- [Analytics and revenue definitions](docs/analytics.md)
 - [Mobile layout preview](screenshots/mobile.png)
 
 ## Status and limitations
 
-Cloud integration has been implemented and exercised against mocked API responses in Chromium. Live authentication, persistence, role enforcement and tenant isolation require verification against the configured database. The database administrator creates accounts and memberships; self-service registration is not implemented. Historical revenue, churn, external survey collection and production hosting remain pending. The insights module uses transparent category rules. This is a demonstration, not a production-ready service. Do not use real customer data.
+Local and cloud application flows have been implemented. Live sign-in and customer creation were confirmed during project setup; selected customer-table row-level security tests were reported as passed. The analytics increment was tested against mocked API responses in Chromium. Live analytics, full API-level authorisation checks and hosted deployment still require verification. Historical revenue covers recorded subscription events only; changes in the customer register do not automatically generate those events. Local mode has no subscription history. Membership is provisioned by the administrator; self-service registration is not implemented. Insights use transparent category rules. This is a demonstration, not a production-ready service. Do not use real customer data.

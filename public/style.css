@@ -2,3 +2,6 @@
 
 /* Authentication and cloud workspace states */
 .mode-link{display:inline-block;text-decoration:none;padding:7px 10px}.cloud-gate{display:none}.cloud-locked{display:block}.cloud-locked .sidebar,.cloud-locked .shell{display:none}.cloud-locked .cloud-gate{display:grid;min-height:100vh;place-items:center;padding:24px}.auth-card{width:min(100%,440px);padding:32px}.auth-brand{font-size:23px;font-weight:800;color:#2459ba;margin-bottom:24px}.auth-card form{display:grid;gap:15px;margin-top:24px}.auth-card input{width:100%}.auth-card a{color:#2459ba}.auth-card .error{min-height:20px}#cloud-busy:not([hidden]){position:fixed;inset:0;background:#14243caa;color:white;display:grid;place-items:center;z-index:100;font-size:18px;font-weight:600}.cloud-locked #toast{display:none}button:disabled{opacity:.55;cursor:not-allowed}@media(max-width:600px){.header-right{gap:5px;flex-wrap:wrap}.header-right button,.header-right .mode-link{font-size:12px;padding:5px 7px}.header-right .pill{display:none}}
+
+/* Analytics increment: keep nested metrics and long currency labels responsive. */
+.history-grid{margin:16px 0}.history-grid .metric{box-shadow:none;background:#f8faff}.chart-col b{font-size:clamp(9px,1vw,12px);overflow-wrap:anywhere;max-width:100%;text-align:center}.chart-col{min-width:0}.history-grid .metric strong{overflow-wrap:anywhere}

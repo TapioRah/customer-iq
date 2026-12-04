@@ -17,7 +17,7 @@ async function request(path,{method='GET',body,token=session?.access_token,retur
   return result;
 }
 function resetCloud(message=''){
-  clearTimeout(expiryTimer);session=null;workspace=null;membershipRole=null;memberships=[];baseline=null;data=emptyCloud();form=null;page='Overview';filter='';statusFilter='All';$('#view').replaceChildren();$('#workspace-name').textContent='Workspace';$('#workspace-role').textContent='';document.body.classList.add('cloud-locked');$('#login-form').reset();$('#login-status').textContent=message;
+  clearTimeout(expiryTimer);session=null;workspace=null;membershipRole=null;memberships=[];baseline=null;history=null;data=emptyCloud();form=null;page='Overview';filter='';statusFilter='All';$('#view').replaceChildren();$('#workspace-name').textContent='Workspace';$('#workspace-role').textContent='';document.body.classList.add('cloud-locked');$('#login-form').reset();$('#login-status').textContent=message;
 }
 async function logout(message='Signed out.'){
   const token=session?.access_token;resetCloud(message);if(token)try{await request('/auth/v1/logout?scope=local',{method:'POST',token});}catch{/* Local session was cleared even if remote logout fails. */}
@@ -27,7 +27,8 @@ async function readAll(table,query){
 }
 async function loadCloud(){
   const q=`workspace_id=eq.${encodeURIComponent(workspace.id)}&select=*&order=id.asc`;
-  const [customers,feedback,surveys,responses]=await Promise.all(['customers','feedback','surveys','responses'].map(t=>readAll(t,q)));
+  const [customers,feedback,surveys,responses,subscriptions,events]=await Promise.all(['customers','feedback','surveys','responses','subscriptions','subscription_events'].map(t=>readAll(t,q)));
+  history={subscriptions,events};
   data={customers:customers.map(({id,name,industry,status,mrr})=>({id,name,industry,status,mrr:Number(mrr)})),feedback:feedback.map(({id,customer_id,category,body,status,feedback_date})=>({id,customer:customer_id,category,body,status,date:feedback_date})),surveys:surveys.map(({id,title,type,status})=>({id,title,type,status})),responses:responses.map(({id,survey_id,score,response_date})=>({id,survey:survey_id,score,date:response_date}))};
   baseline=structuredClone(data);
 }
