@@ -1,18 +1,28 @@
-# CustomerIQ
+# Tapio SaaS
 
-**Customer Experience & Intelligence Platform**
+**Customer Experience & Revenue Intelligence Platform**
 
-> Portfolio project · Customer analytics, recurring revenue and evidence-based priorities · Version 0.8
+> Portfolio project · Customer analytics, recurring revenue and evidence-based priorities · Version 1.0 release candidate
 
-CustomerIQ brings customer accounts, feedback, survey responses and recurring-revenue metrics into a shared interface. The application offers a self-contained local demonstration and an authenticated cloud workspace.
+Tapio SaaS brings customer accounts, feedback, survey responses and recurring-revenue metrics into a shared interface. The application offers a self-contained local demonstration and an authenticated cloud workspace.
 
-![CustomerIQ overview](screenshots/dashboard.png)
+![Earlier local demonstration (CustomerIQ branding)](screenshots/dashboard.png)
+
+[Cloud analytics preview (v0.6)](screenshots/cloud-analytics-v06.webp)
+
+## Live demonstration
+
+[![Live demo](https://img.shields.io/badge/LIVE_DEMO-2456A6?style=for-the-badge)](https://customer-iq.rahkonentapio.workers.dev/)
+
+The public demonstration requires no account and uses fictional browser-local data. Select **Sign in** to open the separate cloud workspace, which requires an assigned account.
+
+Earlier screenshots and development documentation may show the former project name, CustomerIQ. Repository and deployment identifiers remain unchanged.
 
 ## Run the demonstration
 
 Download or clone the repository. Open `public/index.html` for the local demo. The local demo uses fictional records and browser storage, without an account or external service. Settings → Reset demo data resets only the local data.
 
-For cloud testing, open `public/cloud.html` directly if the browser permits local file access to the API. Alternatively, serve the public directory from the repository root with `python -m http.server 8000 --directory public` (Python 3 required) and open `http://localhost:8000`. Select **Cloud workspace** and sign in with a test account assigned to a workspace by the database administrator. The cloud workspace starts empty unless records have already been added. Do not enter real customer information.
+For cloud testing, open `public/cloud.html` directly if the browser permits local file access to the API. Alternatively, serve the public directory from the repository root with `python -m http.server 8000 --bind 127.0.0.1 --directory public` (Python 3 required) and open `http://localhost:8000`. Select **Sign in** and sign in with a test account assigned to a workspace by the database administrator. The cloud workspace starts empty unless records have already been added. Do not enter real customer information.
 
 ## Current capabilities
 
@@ -47,6 +57,8 @@ HTML, CSS and JavaScript provide the interface. Local mode uses browser storage.
 - [Subscription synchronisation](docs/subscription-sync.md)
 - [Mobile layout preview](screenshots/mobile.png)
 
+- [Release and security verification](docs/release-verification.md)
+
 ## Status and limitations
 
-Local and cloud application flows have been implemented. Live sign-in and customer creation were confirmed during project setup; selected customer-table row-level security tests were reported as passed. The analytics increment was tested against mocked API responses in Chromium. Live analytics and revenue views were observed in the cloud workspace during project testing. Full API-level authorisation checks and hosted deployment still require verification. Historical revenue covers recorded subscription events only. Migration 002 adds automatic event creation for cloud customer changes and a dated reconciliation baseline; it does not reconstruct past revenue. Apply and verify the migration before using v0.8. Local mode has no subscription history. Membership is provisioned by the administrator; self-service registration is not implemented. Insights use transparent scoring rules. Reconciliation identifies missing or mismatched subscription history without rewriting it. This is a demonstration, not a production-ready service. Do not use real customer data.
+Local and cloud application flows have been implemented. Live sign-in and customer creation were confirmed during project setup; selected customer-table row-level security tests were reported as passed. The analytics increment was tested against mocked API responses in Chromium. Live analytics and revenue views were observed in the cloud workspace during project testing. Full API-level authorisation checks and hosted application flows beyond the reported sign-in still require verification. Historical revenue covers recorded subscription events only. Migration 002 adds automatic event creation for cloud customer changes and a dated reconciliation baseline; it does not reconstruct past revenue. During project testing, the migration reported 36/36 accounts with history and zero mismatches; the selected transactional subscription tests passed. Release-wide SQL and direct API read checks are supplied for verification, but results are not yet confirmed. The static application has been deployed to Cloudflare Workers; hosted cloud sign-in was reported as working before the branding update; the updated interface still requires a browser check. Local mode has no subscription history. Membership is provisioned by the administrator; self-service registration is not implemented. Insights use transparent scoring rules. Reconciliation identifies missing or mismatched subscription history without rewriting it. This is a demonstration, not a production-ready service. Do not use real customer data.
