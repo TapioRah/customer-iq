@@ -6,9 +6,11 @@
 
 Tapio SaaS brings customer accounts, feedback, survey responses and recurring-revenue metrics into a shared interface. The application offers a self-contained local demonstration and an authenticated cloud workspace.
 
-![Earlier local demonstration (CustomerIQ branding)](screenshots/dashboard.png)
+![Tapio SaaS overview — public demonstration](screenshots/dashboard.png)
 
-[Cloud analytics preview (v0.6)](screenshots/cloud-analytics-v06.webp)
+[Analytics preview](screenshots/analytics.png) · [Mobile preview](screenshots/mobile.png) · [Sign-in screen](screenshots/sign-in.png)
+
+The current interface screenshots were captured from the release source in Chromium using fictional local sample data and an isolated browser storage test substitute. The sign-in fields are empty. These previews are not evidence of live cloud authentication or a production security audit.
 
 ## Live demonstration
 
@@ -16,7 +18,7 @@ Tapio SaaS brings customer accounts, feedback, survey responses and recurring-re
 
 The public demonstration requires no account and uses fictional browser-local data. Select **Sign in** to open the separate cloud workspace, which requires an assigned account.
 
-Earlier screenshots and development documentation may show the former project name, CustomerIQ. Repository and deployment identifiers remain unchanged.
+Earlier development documentation may retain the former project name, CustomerIQ. Repository and deployment identifiers remain unchanged. Northstar Demo is a fictional sample workspace, not the product name.
 
 ## Run the demonstration
 
@@ -55,7 +57,7 @@ HTML, CSS and JavaScript provide the interface. Local mode uses browser storage.
 - [Analytics and revenue definitions](docs/analytics.md)
 - [Insight rules and reconciliation](docs/insights.md)
 - [Subscription synchronisation](docs/subscription-sync.md)
-- [Mobile layout preview](screenshots/mobile.png)
+- [Interface previews](docs/interface-previews.md)
 
 - [Release and security verification](docs/release-verification.md)
 

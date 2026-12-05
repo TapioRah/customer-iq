@@ -18,4 +18,4 @@
 
 ## Constraints
 
-This release does not implement billing, public registration, self-service membership, MFA enforcement, production monitoring, or a full audit. Do not store real customer data. Screenshots in the repository show earlier tested versions and are labelled accordingly. The release candidate retains v0.8 application logic and adds deployment headers and test utilities. JavaScript syntax is checked; the new live tests and hosted verification are not yet run.
+This release does not implement billing, public registration, self-service membership, MFA enforcement, production monitoring, or a full audit. Do not store real customer data. Current interface previews use the Tapio SaaS branding. They were rendered from the release source with fictional local data and an isolated browser storage test substitute, not from a live authenticated session. See [interface previews](interface-previews.md). The release candidate retains v0.8 application logic and adds deployment headers and test utilities. JavaScript syntax is checked; the new live tests and hosted verification are not yet run.
