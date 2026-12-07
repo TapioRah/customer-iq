@@ -1,66 +1,74 @@
-# Tapio SaaS
+# Tapio SaaS · Customer IQ
 
-**Customer Experience & Revenue Intelligence Platform**
+**AI-powered customer experience & revenue intelligence**  
+Portfolio release candidate **v2.0** · Designed by Tapio Rahkonen
 
-> Portfolio project · Customer analytics, recurring revenue and evidence-based priorities · Version 1.0 release candidate
+Customer IQ connects customer feedback, survey responses, account health and recurring revenue to product decisions. Its public demo adds a generative AI workflow that turns fictional feedback into evidence-linked insights and human-reviewed actions. This is a working portfolio prototype, not a commercial production service.
 
-Tapio SaaS brings customer accounts, feedback, survey responses and recurring-revenue metrics into a shared interface. The application offers a self-contained local demonstration and an authenticated cloud workspace.
+[Open the tested AI preview](https://customer-iq-ai-preview.rahkonentapio.workers.dev/) · [Canonical Customer IQ site](https://customer-iq.rahkonentapio.workers.dev/) (v2.0 cutover subject to the release gate)
 
-![Tapio SaaS overview — public demonstration](screenshots/dashboard.png)
+![Midnight dashboard, v1.3 local demonstration](docs/screenshots/08-dashboard-v13.png)
 
-[Analytics preview](screenshots/analytics.png) · [Mobile preview](screenshots/mobile.png) · [Sign-in screen](screenshots/sign-in.png)
+## Try the product
 
-The current interface screenshots were captured from the release source in Chromium using fictional local sample data and an isolated browser storage test substitute. The sign-in fields are empty. These previews are not evidence of live cloud authentication or a production security audit.
+1. Open the public preview; no account is necessary. Explore Overview, Analytics, Customers, Feedback, Surveys, Insights and Revenue.
+2. Open **AI Intelligence → Analyze**, select **Use sample text**, confirm that all input is fictional and click **Analyze with AI**.
+3. Read the summary, classifications and supporting feedback. Open **Ask AI** and ask what the roadmap should prioritize.
+4. Open **Action plan**, generate proposals, review evidence, edit priority or owner, approve or reject individual tasks.
+5. Open **Backlog** to edit approved items and change status. Refresh to see browser-local persistence.
 
-## Live demonstration
+Please use synthetic data only. AI results may be wrong. The separate cloud workspace requires an assigned test account; no public credentials or self-service signup are provided. Cloud records are deliberately not sent to AI.
 
-[![Live demo](https://img.shields.io/badge/LIVE_DEMO-2456A6?style=for-the-badge)](https://customer-iq.rahkonentapio.workers.dev/)
+![AI Intelligence, v1.3.1 local interface test with simulated response](docs/screenshots/09-ai-analyze-v131.png)
 
-The public demonstration requires no account and uses fictional browser-local data. Select **Sign in** to open the separate cloud workspace, which requires an assigned account.
+![Action plan, v1.3.1 local interface test with simulated response](docs/screenshots/10-ai-action-plan-v131.png)
 
-Earlier development documentation may retain the former project name, CustomerIQ. Repository and deployment identifiers remain unchanged. Northstar Demo is a fictional sample workspace, not the product name.
+## Product capabilities
 
-## Run the demonstration
+| Area | Capability |
+|---|---|
+| Overview | KPI cards, reporting periods, feedback activity, NPS distribution, MRR by account and local AI backlog snapshot |
+| Analytics | NPS/CSAT, response counts, comparison and feedback topics |
+| CRM & feedback | Create/edit/archive accounts, feedback categorization and status, search and CSV export |
+| Surveys | NPS/CSAT survey management and manual response recording |
+| Insights | Deterministic evidence-based priority scoring, separate from generative AI |
+| Revenue | MRR/ARR; cloud mode also supports recorded subscription history, NRR, GRR and churn |
+| AI Intelligence | Feedback classification, summaries, evidence-linked questions, a two-stage task proposal workflow, human approval and editable backlog |
+| Cloud workspace | Supabase Auth, assigned workspace and role-aware controls; access isolation depends on database grants and RLS |
 
-Download or clone the repository. Open `public/index.html` for the local demo. The local demo uses fictional records and browser storage, without an account or external service. Settings → Reset demo data resets only the local data.
+## Product management portfolio
 
-For cloud testing, open `public/cloud.html` directly if the browser permits local file access to the API. Alternatively, serve the public directory from the repository root with `python -m http.server 8000 --bind 127.0.0.1 --directory public` (Python 3 required) and open `http://localhost:8000`. Select **Sign in** and sign in with a test account assigned to a workspace by the database administrator. The cloud workspace starts empty unless records have already been added. Do not enter real customer information.
+The product is an independent, AI-assisted development project; the following artifacts document the product decisions and proposed validation plan, not claims of commercial SaaS experience or customer research.
 
-## Current capabilities
+| Artifact | Description |
+|---|---|
+| [Product vision](docs/product-owner/PRODUCT-VISION.md) | Problem, target users and outcomes |
+| [Product strategy](docs/product-owner/PRODUCT-STRATEGY.md) | Value proposition, scope and trade-offs |
+| [Roadmap](docs/product-owner/ROADMAP.md) | Delivered increments and next opportunities |
+| [Product backlog](docs/product-owner/PRODUCT-BACKLOG.md) | Prioritized release and future work |
+| [User stories & acceptance criteria](docs/product-owner/USER-STORIES.md) | Testable behavior |
+| [Prioritization](docs/product-owner/PRIORITIZATION.md) | Illustrative WSJF and MoSCoW decisions |
+| [Product KPIs](docs/product-owner/PRODUCT-KPIS.md) | Metric definitions and validation goals |
+| [AI evaluation](docs/product-owner/AI-EVALUATION.md) | Live evidence, proposed benchmark, known failures |
+| [Product evolution](docs/product-owner/PRODUCT-EVOLUTION.md) | Historical screenshots and iteration rationale |
+| [UX design](docs/product-owner/UX-DESIGN.md) | Usability decisions and design constraints |
+| [Architecture](docs/product-owner/ARCHITECTURE.md) | Data boundaries and deployment |
+| [Security](SECURITY.md) | Responsible AI, authorization and release constraints |
+| [Test report](docs/product-owner/TEST-REPORT.md) | Automated results, observed manual evidence and outstanding release gates |
+| [Changelog](CHANGELOG.md) | Version history |
 
-| Module | Local and cloud interface |
-| --- | --- |
-| Overview | Date-filtered feedback counts, NPS and CSAT; current MRR |
-| Analytics | NPS and CSAT distributions, prior-period comparison, feedback activity and unresolved topics |
-| Customers | Create, edit, archive, restore, search, filter and export accounts |
-| Feedback | Record and edit feedback, categorise, track status, search and export |
-| Surveys | Create NPS or CSAT surveys, manually record scores, close or reopen |
-| Insights | Transparent priority scoring, supporting feedback and account follow-up |
-| Revenue | Current MRR, ARR, account revenue distribution and recorded history: NRR, GRR, churn, MRR movements and account-level reconciliation |
-| Settings | Local sample reset or authenticated workspace selection |
+## Engineering & deployment
 
-## Technology and architecture
+HTML/CSS/JavaScript · SVG data visualizations · Supabase Auth/PostgreSQL/Data API · Cloudflare Workers and Workers AI · GitHub.
 
-HTML, CSS and JavaScript provide the interface. Local mode uses browser storage. Cloud mode uses Supabase Auth and the PostgreSQL Data API with a publishable key and a signed-in user's access token. Row Level Security policies and explicit database grants provide the intended access-control boundary. Admin and analyst roles are designed to write records; viewers have read-only access. Workspace membership is provisioned by the administrator. Sessions are held in memory; refreshing the entire page requires signing in again.
+- `public/`: client interface. Only these files are served as static assets.
+- `src/worker.mjs`: same-origin `/api/ai`, structured model responses and server-side validation.
+- `tests/worker.test.mjs`: automated tests with simulated AI bindings.
+- `wrangler.jsonc`: canonical Worker `customer-iq`; `wrangler.preview.jsonc`: separate `customer-iq-ai-preview`.
+- `supabase/tests/` and `tools/`: existing release verification utilities. Keep original database schema and migrations in the repository; this increment has no database migration.
 
-## Documentation
+Run `node --test tests/*.mjs` from the repository root. Serve `public/` with a local web server to try the static demo; real AI requires the configured Worker. Deployment instructions in Finnish: [JULKAISU-FI.md](JULKAISU-FI.md). See the [AI implementation notes](docs/ai-intelligence.md).
 
-- [Product vision and discovery](docs/product-vision.md)
-- [Requirements and acceptance criteria](docs/requirements.md)
-- [Proposed architecture and data model](docs/architecture.md)
-- [Delivery roadmap and prioritised backlog](docs/roadmap.md)
-- [Test and release plan](docs/test-plan.md)
-- [Local demonstration](docs/local-demo.md)
-- [Database foundation](docs/database-foundation.md)
-- [Cloud integration and verification](docs/cloud-integration.md)
-- [Demonstration dataset](docs/demo-data.md)
-- [Analytics and revenue definitions](docs/analytics.md)
-- [Insight rules and reconciliation](docs/insights.md)
-- [Subscription synchronisation](docs/subscription-sync.md)
-- [Interface previews](docs/interface-previews.md)
+## Evidence and limits
 
-- [Release and security verification](docs/release-verification.md)
-
-## Status and limitations
-
-Local and cloud application flows have been implemented. Live sign-in and customer creation were confirmed during project setup; selected customer-table row-level security tests were reported as passed. The analytics increment was tested against mocked API responses in Chromium. Live analytics and revenue views were observed in the cloud workspace during project testing. Full API-level authorisation checks and hosted application flows beyond the reported sign-in still require verification. Historical revenue covers recorded subscription events only. Migration 002 adds automatic event creation for cloud customer changes and a dated reconciliation baseline; it does not reconstruct past revenue. During project testing, the migration reported 36/36 accounts with history and zero mismatches; the selected transactional subscription tests passed. Release-wide SQL and direct API read checks are supplied for verification, but results are not yet confirmed. The static application has been deployed to Cloudflare Workers; hosted cloud sign-in was reported as working before the branding update; the updated interface still requires a browser check. Local mode has no subscription history. Membership is provisioned by the administrator; self-service registration is not implemented. Insights use transparent scoring rules. Reconciliation identifies missing or mismatched subscription history without rewriting it. This is a demonstration, not a production-ready service. Do not use real customer data.
+The earlier public preview successfully returned live analysis, an evidence-linked answer and actionable proposals. Approval, priority editing and browser persistence were observed. The owner reported that the latest preview controls worked; cloud login on the latest release remains unverified. Automated tests use mocked responses and do not establish model accuracy, production authorization or reliability. Approved tasks and draft data are browser-local, not synchronized across devices or origins. The two-stage workflow is human-supervised and does not execute external actions. No real data, real customer outcomes, paid subscriptions or production certification are claimed. See the test report for the release gate.
