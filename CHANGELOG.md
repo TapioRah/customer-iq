@@ -1,4 +1,16 @@
 # Changelog
+## [2.0.1] - 2026-12-22
+
+### Improved
+- English grammar, terminology and UI consistency.
+- Renamed AI Intelligence to AI Insights.
+- Refined dashboard, analytics and cloud workspace wording.
+- Improved instructions, labels and status messages.
+
+### Validation
+- All 9 automated tests passed.
+- Preview and production deployments verified.
+- Existing functionality and architecture preserved.
 
 ## v2.0 release candidate
 - Consolidated v1.3.1 code from verified patch sequence; corrected stale archive contents.
