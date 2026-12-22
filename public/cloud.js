@@ -33,11 +33,11 @@ async function loadCloud(){
   baseline=structuredClone(data);
 }
 async function selectWorkspace(wid){
-  const member=memberships.find(m=>m.workspace_id===wid);if(!member)throw Error('No assigned workspace.');
-  const rows=await request(`/rest/v1/workspaces?id=eq.${encodeURIComponent(wid)}&select=id,name`);if(rows?.length!==1)throw Error('Workspace unavailable.');
+  const member=memberships.find(m=>m.workspace_id===wid);if(!member)throw Error('No workspace has been assigned to your account.');
+  const rows=await request(`/rest/v1/workspaces?id=eq.${encodeURIComponent(wid)}&select=id,name`);if(rows?.length!==1)throw Error('The workspace is unavailable.');
   workspace=rows[0];membershipRole=member.role;await loadCloud();form=null;page='Overview';filter='';statusFilter='All';$('#workspace-name').textContent=workspace.name;$('#workspace-role').textContent=membershipRole;document.body.classList.remove('cloud-locked');render();
 }
-function cloudSettings(){return heading('Settings','Authenticated demonstration workspace.')+`<section class="card"><h2>Workspace information</h2><p>${esc(workspace?.name)} · EUR · UTC reporting dates</p><p>Role: <strong>${esc(membershipRole)}</strong></p><p class="muted">Records are stored in the cloud. Use synthetic information only. Membership is managed by the database administrator. Refresh or sign in again to reload changes.</p><label>Switch workspace<select id="workspace-switch">${opts(memberships.map(m=>[m.workspace_id, m.workspace_id===workspace.id?workspace.name:m.workspace_id]),workspace.id)}</select></label><p><a href="index.html">Return to the separate local demo (sign out first)</a></p></section>`;}
+function cloudSettings(){return heading('Settings','Authenticated demonstration workspace.')+`<section class="card"><h2>Workspace information</h2><p>${esc(workspace?.name)} · EUR · UTC reporting dates</p><p>Role: <strong>${esc(membershipRole)}</strong></p><p class="muted">Records are stored in the cloud. Use fictional information only. Workspace membership is managed by the database administrator. Refresh the page or sign in again to load the latest changes.</p><label>Switch workspace<select id="workspace-switch">${opts(memberships.map(m=>[m.workspace_id, m.workspace_id===workspace.id?workspace.name:m.workspace_id]),workspace.id)}</select></label><p><a href="index.html">Return to the local demo (sign out first)</a></p></section>`;}
 function payload(table,row,insert){
   let fields;if(table==='customers')fields={name:row.name,industry:row.industry,status:row.status,mrr:row.mrr};
   if(table==='feedback')fields={customer_id:row.customer,category:row.category,body:row.body,status:row.status,feedback_date:row.date};
@@ -53,15 +53,15 @@ async function cloudCommit(message){
     const {table,row,insert}=changes[0];const query=insert?'':`?id=eq.${encodeURIComponent(row.id)}&workspace_id=eq.${encodeURIComponent(workspace.id)}`;
     const result=await request(`/rest/v1/${table}${query}`,{method:insert?'POST':'PATCH',body:payload(table,row,insert),returnRows:true});
     if(result?.length!==1)throw Error('No record was saved. Check your workspace access.');
-    await loadCloud();form=null;render();toast(message+' in cloud');
-  }catch(e){if(e.status===401){await logout('Session expired. Sign in again.');}else{try{await loadCloud();form=null;render();toast('Could not confirm save: '+e.message);}catch{resetCloud('Unable to verify cloud records. Sign in again.');}}}finally{cloudBusy(false);}
+    await loadCloud();form=null;render();toast(message+' in the cloud');
+  }catch(e){if(e.status===401){await logout('Your session has expired. Sign in again.');}else{try{await loadCloud();form=null;render();toast('Could not confirm that your changes were saved: '+e.message);}catch{resetCloud('Unable to verify cloud records. Sign in again.');}}}finally{cloudBusy(false);}
 }
 $('#login-form').addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;const f=e.currentTarget, values=new FormData(f);f.querySelector('button').disabled=true;$('#login-status').textContent='Signing in…';busy=true;
-  try{const signed=await request('/auth/v1/token?grant_type=password',{method:'POST',token:null,body:{email:values.get('email'),password:values.get('password')}});if(!signed?.access_token||!signed?.user?.id)throw Error('No session returned.');session={access_token:signed.access_token};f.reset();memberships=await readAll('memberships',`user_id=eq.${encodeURIComponent(signed.user.id)}&select=workspace_id,role&order=workspace_id.asc`);if(!memberships.length)throw Error('No workspace has been assigned to this account.');await selectWorkspace(memberships[0].workspace_id);expiryTimer=setTimeout(()=>logout('Session expired. Sign in again.'),Math.max(1000,(Number(signed.expires_in)||3600)*1000-5000));$('#login-status').textContent='';}
+  try{const signed=await request('/auth/v1/token?grant_type=password',{method:'POST',token:null,body:{email:values.get('email'),password:values.get('password')}});if(!signed?.access_token||!signed?.user?.id)throw Error('No sign-in session was returned.');session={access_token:signed.access_token};f.reset();memberships=await readAll('memberships',`user_id=eq.${encodeURIComponent(signed.user.id)}&select=workspace_id,role&order=workspace_id.asc`);if(!memberships.length)throw Error('No workspace has been assigned to this account.');await selectWorkspace(memberships[0].workspace_id);expiryTimer=setTimeout(()=>logout('Your session has expired. Sign in again.'),Math.max(1000,(Number(signed.expires_in)||3600)*1000-5000));$('#login-status').textContent='';}
   catch(e){resetCloud(e.message);}finally{busy=false;f.querySelector('button').disabled=false;}
 });
 $('#signout').addEventListener('click',()=>logout());
 $('#refresh-cloud').addEventListener('click',async()=>{if(busy)return;cloudBusy(true);try{await loadCloud();form=null;render();toast('Workspace refreshed');}catch(e){resetCloud('Refresh failed. Sign in again.');}finally{cloudBusy(false);}});
-document.addEventListener('change',async e=>{if(e.target.id!=='workspace-switch'||busy)return;cloudBusy(true);try{await selectWorkspace(e.target.value);}catch(e){resetCloud('Workspace unavailable. Sign in again.');}finally{cloudBusy(false);}});
+document.addEventListener('change',async e=>{if(e.target.id!=='workspace-switch'||busy)return;cloudBusy(true);try{await selectWorkspace(e.target.value);}catch(e){resetCloud('The workspace is unavailable. Sign in again.');}finally{cloudBusy(false);}});
 document.addEventListener('click',e=>{const action=e.target.closest('button')?.dataset.action;if(action&&(/^(new-|edit-|toggle-|reset$)/.test(action))&&!cloudCanWrite()){e.stopImmediatePropagation();toast('Read-only access.');}},true);
